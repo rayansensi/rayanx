@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RAYAN X • Admin Control Panel</title>
+  <style>
+    :root {
+      --bg: #08090f;
+      --card: rgba(20, 23, 38, 0.85);
+      --border: rgba(139, 92, 246, 0.28);
+      --primary: #8b5cf6;
+      --primary-glow: rgba(139, 92, 246, 0.45);
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #17153b 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 14px 40px;
+    }
+    .container { max-width: 480px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.8px;
+      color: var(--green); background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    h1 { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .sub { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+    .section-title {
+      font-size: 13px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.8px; color: #c4b5fd; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    input, select {
+      width: 100%; background: rgba(10, 12, 22, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--text); padding: 13px 14px; border-radius: 12px;
+      font-size: 14px; margin-bottom: 11px; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+    .btn {
+      width: 100%; padding: 14px; border: none; border-radius: 12px;
+      font-size: 14px; font-weight: 800; letter-spacing: 0.6px;
+      cursor: pointer; transition: 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: #fff; box-shadow: 0 6px 20px var(--primary-glow);
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-outline {
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      color: #67e8f9; margin-top: 12px;
+    }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-box {
+      background: rgba(10, 12, 22, 0.85); border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 12px; padding: 12px 8px; text-align: center;
+    }
+    .stat-num { font-size: 20px; font-weight: 800; }
+    .stat-lbl { font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 3px; }
+    .generated-box {
+      display: none; margin-top: 12px; padding: 12px;
+      background: rgba(16, 185, 129, 0.12); border: 1px dashed var(--green);
+      border-radius: 12px; text-align: center;
+    }
+    .generated-key { font-family: monospace; font-size: 16px; font-weight: 800; color: #6ee7b7; margin: 6px 0; }
+    .key-item {
+      background: rgba(10, 12, 22, 0.85); border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px; padding: 13px; margin-bottom: 10px;
+    }
+    .key-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .key-code { font-family: monospace; font-size: 13.5px; font-weight: 700; color: #e2e8f0; }
+    .pill { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+    .pill-active { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+    .pill-exp { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+    .key-meta { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+    .key-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .mini-btn {
+      padding: 7px 6px; border-radius: 8px; border: none; font-size: 11px;
+      font-weight: 700; cursor: pointer;
+    }
+    .copy-b { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+    .reset-b { background: rgba(6, 182, 212, 0.2); color: #67e8f9; }
+    .revoke-b { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    #loginScreen { margin-top: 60px; }
+    #adminApp { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ADMIN LOGIN -->
+    <div id="loginScreen" class="card">
+      <div class="badge"><span class="dot"></span> RAYAN X CLOUD SECURITY</div>
+      <h1>ADMIN ACCESS</h1>
+      <p class="sub" style="margin-bottom: 16px;">Enter your master password to manage VIP keys & device locks.</p>
+      <input type="password" id="adminPassInput" placeholder="Admin Password" />
+      <button class="btn btn-primary" onclick="unlockAdmin()">UNLOCK DASHBOARD ⚡</button>
+    </div>
+
+    <!-- MAIN ADMIN DASHBOARD -->
+    <div id="adminApp">
+      <div class="card">
+        <div class="badge"><span class="dot"></span> FIRESTORE ADMIN SESSION ACTIVE</div>
+        <h1>RAYAN X ADMIN PANEL</h1>
+        <p class="sub">Generate cloud VIP license keys, manage device locks & expirations.</p>
+        <button class="btn btn-outline" onclick="window.open('index.html', '_blank')">👁️ PREVIEW CUSTOMER DASHBOARD</button>
+      </div>
+
+      <div class="card">
+        <div class="section-title">✨ KEY GENERATOR (FIRESTORE)</div>
+        <input type="text" id="custName" placeholder="Customer Name / Note (e.g. Kasun - VIP)" />
+        <select id="keyPrefix">
+          <option value="RAYANX">Prefix: RAYANX-XXXX-XXXX-XXXX</option>
+          <option value="VIP">Prefix: VIP-XXXX-XXXX-XXXX</option>
+          <option value="IOS">Prefix: IOS-XXXX-XXXX-XXXX</option>
+        </select>
+        <select id="keyDuration">
+          <option value="7">7 Days Access (Trial / Weekly)</option>
+          <option value="30" selected>30 Days Access (Monthly VIP)</option>
+          <option value="90">90 Days Access (3 Months)</option>
+          <option value="3650">Lifetime Access</option>
+        </select>
+        <button class="btn btn-primary" id="genBtn" onclick="createKey()">GENERATE & SAVE KEY ⚡</button>
+
+        <div id="genResult" class="generated-box">
+          <div style="font-size: 11px; color: #a7f3d0; font-weight: 700;">NEW KEY SAVED TO CLOUD!</div>
+          <div class="generated-key" id="newKeyText"></div>
+          <button class="mini-btn copy-b" style="padding: 8px 16px;" onclick="copyText(document.getElementById('newKeyText').innerText)">📋 COPY KEY FOR WHATSAPP</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>📋 MANAGE CLOUD KEYS</span>
+          <span style="font-size: 11px; color: var(--cyan); cursor: pointer;" onclick="loadKeys()">↻ Refresh</span>
+        </div>
+        <div class="stats">
+          <div class="stat-box"><div class="stat-num" id="statTotal">0</div><div class="stat-lbl">TOTAL KEYS</div></div>
+          <div class="stat-box"><div class="stat-num" style="color: var(--green);" id="statActive">0</div><div class="stat-lbl">ACTIVE</div></div>
+          <div class="stat-box"><div class="stat-num" style="color: var(--red);" id="statExp">0</div><div class="stat-lbl">EXPIRED/REVOKED</div></div>
+        </div>
+        <div id="keysList"><p class="sub" style="text-align:center;">Loading keys from cloud...</p></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, doc, setDoc, getDocs, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB1Y2WiDdjYXPB4Z-yKNzitcKeG7SHhEaM",
+      authDomain: "rayanx-panel.firebaseapp.com",
+      projectId: "rayanx-panel",
+      storageBucket: "rayanx-panel.firebasestorage.app",
+      messagingSenderId: "386592667599",
+      appId: "1:386592667599:web:7699b72f43db02d09684ba"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const ADMIN_PASS = "rayanx2026";
+
+    window.unlockAdmin = () => {
+      const val = document.getElementById("adminPassInput").value.trim();
+      if (val === ADMIN_PASS) {
+        sessionStorage.setItem("rx_admin", "1");
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("adminApp").style.display = "block";
+        loadKeys();
+      } else {
+        alert("Wrong Admin Password!");
+      }
+    };
+
+    if (sessionStorage.getItem("rx_admin") === "1") {
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("adminApp").style.display = "block";
+    }
+
+    function randomChunk() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "";
+      for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    window.createKey = async () => {
+      const name = document.getElementById("custName").value.trim() || "VIP Customer";
+      const prefix = document.getElementById("keyPrefix").value;
+      const days = parseInt(document.getElementById("keyDuration").value, 10);
+      const btn = document.getElementById("genBtn");
+
+      const key = `${prefix}-${randomChunk()}-${randomChunk()}-${randomChunk()}`;
+      const now = Date.now();
+      const expiresAt = now + days * 24 * 60 * 60 * 1000;
+
+      btn.disabled = true;
+      btn.innerText = "SAVING TO CLOUD...";
+
+      try {
+        await setDoc(doc(db, "vip_keys", key), {
+          key,
+          customer: name,
+          days,
+          createdAt: now,
+          expiresAt,
+          status: "active",
+          deviceId: null
+        });
+        document.getElementById("newKeyText").innerText = key;
+        document.getElementById("genResult").style.display = "block";
+        document.getElementById("custName").value = "";
+        await loadKeys();
+      } catch (e) {
+        alert("Error saving key: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "GENERATE & SAVE KEY ⚡";
+      }
+    };
+
+    window.loadKeys = async () => {
+      const listEl = document.getElementById("keysList");
+      try {
+        const snap = await getDocs(collection(db, "vip_keys"));
+        const items = [];
+        snap.forEach(d => items.push(d.data()));
+        items.sort((a, b) => b.createdAt - a.createdAt);
+
+        let activeCount = 0;
+        let expCount = 0;
+        const now = Date.now();
+
+        if (items.length === 0) {
+          listEl.innerHTML = `<p class="sub" style="text-align:center;">No keys generated yet.</p>`;
+        } else {
+          listEl.innerHTML = items.map(item => {
+            const isExpired = item.status !== "active" || now > item.expiresAt;
+            if (isExpired) expCount++; else activeCount++;
+            const expDate = new Date(item.expiresAt).toLocaleDateString();
+            const devStatus = item.deviceId ? "🔒 Locked to 1 Device" : "🔓 Unlocked (Unused)";
+            return `
+              <div class="key-item">
+                <div class="key-top">
+                  <span class="key-code">${item.key}</span>
+                  <span class="pill ${isExpired ? 'pill-exp' : 'pill-active'}">${isExpired ? (item.status === 'revoked' ? 'REVOKED' : 'EXPIRED') : 'ACTIVE'}</span>
+                </div>
+                <div class="key-meta">
+                  👤 <b>${item.customer}</b> • ⏳ Exp: ${expDate}<br/>
+                  📱 ${devStatus}
+                </div>
+                <div class="key-actions">
+                  <button class="mini-btn copy-b" onclick="copyText('${item.key}')">📋 Copy</button>
+                  <button class="mini-btn reset-b" onclick="resetDevice('${item.key}')">🔄 Reset Lock</button>
+                  <button class="mini-btn revoke-b" onclick="toggleRevoke('${item.key}', '${item.status}')">${item.status === 'active' ? '🚫 Revoke' : '✅ Activate'}</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+
+        document.getElementById("statTotal").innerText = items.length;
+        document.getElementById("statActive").innerText = activeCount;
+        document.getElementById("statExp").innerText = expCount;
+      } catch (e) {
+        listEl.innerHTML = `<p class="sub" style="color:#f87171;">Error loading: ${e.message}</p>`;
+      }
+    };
+
+    window.copyText = (txt) => {
+      navigator.clipboard.writeText(txt);
+      alert("Copied: " + txt);
+    };
+
+    window.resetDevice = async (key) => {
+      if (!confirm("Reset device lock for " + key + "?")) return;
+      await updateDoc(doc(db, "vip_keys", key), { deviceId: null });
+      loadKeys();
+    };
+
+    window.toggleRevoke = async (key, currentStatus) => {
+      const next = currentStatus === "active" ? "revoked" : "active";
+      await updateDoc(doc(db, "vip_keys", key), { status: next });
+      loadKeys();
+    };
+
+    if (sessionStorage.getItem("rx_admin") === "1") loadKeys();
+  </script>
+</body>
+</html>
