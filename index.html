@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RAYAN X VIP | Pro Sensitivity & Calibration</title>
+  <title>RAYAN X VIP v3.0 | Pro Calibration Suite</title>
 
-  <!-- iOS Web App & Home Screen Icon -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="RAYAN X" />
@@ -13,22 +12,24 @@
 
   <style>
     :root {
-      --bg: #07070d;
-      --card: #10101c;
-      --border: #1f1f35;
+      --bg: #06060c;
+      --card: #0f0f1b;
+      --card2: #151526;
+      --border: #22223b;
       --accent: #8b5cf6;
       --accent2: #06b6d4;
       --green: #10b981;
       --red: #ef4444;
+      --gold: #f59e0b;
       --text: #f3f4f6;
       --muted: #9ca3af;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
-      background: radial-gradient(circle at top, #17122b 0%, var(--bg) 65%);
+      background: radial-gradient(circle at top, #1a1333 0%, var(--bg) 65%);
       color: var(--text);
       min-height: 100vh;
-      padding: 18px 14px 45px;
+      padding: 16px 14px 50px;
       display: flex;
       justify-content: center;
     }
@@ -37,7 +38,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 20px 18px;
+      padding: 18px 16px;
       margin-bottom: 14px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.45);
     }
@@ -46,43 +47,45 @@
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: var(--green);
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 10.5px;
+      font-weight: 800;
       letter-spacing: 0.6px;
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     h1 {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 900;
       letter-spacing: 1px;
       background: linear-gradient(90deg, #c084fc, #38bdf8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
-    h2 { font-size: 15px; font-weight: 800; letter-spacing: 0.4px; margin-bottom: 12px; color: #e5e7eb; display: flex; align-items: center; gap: 7px; }
-    p.sub { font-size: 13px; color: var(--muted); line-height: 1.45; margin-bottom: 16px; }
+    h2 { font-size: 14.5px; font-weight: 800; letter-spacing: 0.4px; margin-bottom: 12px; color: #e5e7eb; display: flex; align-items: center; gap: 7px; }
+    p.sub { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
+
     input, select {
       width: 100%;
-      background: #090912;
+      background: #080810;
       border: 1px solid var(--border);
       color: #fff;
-      padding: 14px;
+      padding: 13px;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       margin-bottom: 12px;
       outline: none;
     }
     input:focus, select:focus { border-color: var(--accent); }
+
     .btn {
       width: 100%;
       border: none;
       border-radius: 12px;
-      padding: 14px;
-      font-size: 14px;
+      padding: 13.5px;
+      font-size: 13.5px;
       font-weight: 800;
       letter-spacing: 0.5px;
       color: #fff;
@@ -103,59 +106,135 @@
       background: linear-gradient(90deg, #059669, #0284c7);
       box-shadow: 0 6px 18px rgba(5, 150, 105, 0.3);
     }
-    .error { color: var(--red); font-size: 12.5px; font-weight: 600; margin-top: 10px; text-align: center; display: none; }
-    .hidden { display: none !important; }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: #090913;
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 9px 4px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-tab.active {
+      background: linear-gradient(90deg, rgba(139,92,246,0.28), rgba(6,182,212,0.28));
+      color: #fff;
+      border: 1px solid rgba(139,92,246,0.5);
+    }
+
+    /* Brand Selector Buttons */
+    .brand-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .brand-btn {
+      background: #090913;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .brand-btn.active {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+    }
 
     /* Toggles */
     .toggle-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 11px 0;
+      padding: 10px 0;
       border-bottom: 1px solid rgba(255,255,255,0.05);
     }
     .toggle-row:last-child { border-bottom: none; }
-    .t-title { font-size: 13.5px; font-weight: 700; color: #f3f4f6; }
-    .t-desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; margin-left: 10px; }
+    .t-title { font-size: 13px; font-weight: 700; color: #f3f4f6; }
+    .t-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .switch { position: relative; display: inline-block; width: 42px; height: 23px; flex-shrink: 0; margin-left: 10px; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
       position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
       background-color: #26263d; transition: .25s; border-radius: 24px;
     }
     .slider:before {
-      position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
+      position: absolute; content: ""; height: 17px; width: 17px; left: 3px; bottom: 3px;
       background-color: white; transition: .25s; border-radius: 50%;
     }
     input:checked + .slider { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
-    input:checked + .slider:before { transform: translateX(20px); }
+    input:checked + .slider:before { transform: translateX(19px); }
 
     /* Sensi Grid */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 9px; }
     .stat-box {
-      background: #0a0a14;
+      background: #090913;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px;
       text-align: center;
     }
-    .stat-val { font-size: 22px; font-weight: 900; color: #38bdf8; }
-    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; font-weight: 600; }
+    .stat-val { font-size: 21px; font-weight: 900; color: #38bdf8; }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+    /* Weapon Cards */
+    .gun-card {
+      background: #090913;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .gun-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .gun-name { font-size: 14px; font-weight: 900; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .gun-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(139, 92, 246, 0.2);
+      color: #c084fc;
+      border: 1px solid rgba(139, 92, 246, 0.4);
+    }
+    .gun-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .g-pill { background: var(--card2); padding: 7px 5px; border-radius: 8px; text-align: center; }
+    .g-pill span { display: block; font-size: 10px; color: var(--muted); }
+    .g-pill strong { font-size: 12px; color: #38bdf8; }
 
     /* Guide Steps */
     .guide-item {
-      background: #0a0a14;
+      background: #090913;
       border-left: 3px solid var(--accent);
       padding: 10px 12px;
       border-radius: 8px;
       margin-bottom: 8px;
-      font-size: 12.5px;
+      font-size: 12px;
       line-height: 1.45;
       color: #d1d5db;
     }
     .guide-item strong { color: #fff; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .logout-btn { background: none; border: 1px solid #2d2d4a; color: var(--muted); padding: 4px 10px; border-radius: 8px; font-size: 11px; cursor: pointer; }
+    .error { color: var(--red); font-size: 12.5px; font-weight: 600; margin-top: 10px; text-align: center; display: none; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -164,107 +243,196 @@
     <!-- LOGIN SCREEN -->
     <div id="login-view" class="card" style="text-align:center; margin-top: 35px;">
       <div class="badge">100% SAFE • NO-BAN CLOUD CALIBRATION</div>
-      <h1>RAYAN X VIP</h1>
-      <p class="sub">Enter your VIP License Key to unlock device sensitivity, iOS calibration profile & touch modules.</p>
-      <input type="text" id="key-input" placeholder="RAYANX-XXXX-XXXX-XXXX" autocomplete="off" />
+      <h1>RAYAN X VIP v3.0</h1>
+      <p class="sub">Enter your VIP License Key to unlock Brand-Specific Sensitivity, Weapon Drag Curves & iOS Profile.</p>
+      <input type="text" id="key-input" placeholder="IOS-XXXX-XXXX-XXXX" autocomplete="off" />
       <button class="btn" id="login-btn" onclick="verifyKey()">ACTIVATE VIP PANEL 🚀</button>
       <div id="login-error" class="error"></div>
     </div>
 
     <!-- VIP DASHBOARD -->
     <div id="dashboard-view" class="hidden">
-      <div class="card">
+      <div class="card" style="padding-bottom:14px;">
         <div class="top-bar">
-          <div class="badge" style="margin:0;">● VIP ACTIVE • DEVICE LOCKED</div>
+          <div class="badge" style="margin:0;">● VIP v3.0 • DEVICE LOCKED</div>
           <button class="logout-btn" onclick="logout()">Logout</button>
         </div>
         <h1>RAYAN X VIP</h1>
-        <p class="sub" id="welcome-msg" style="margin-bottom:0;">Cloud Calibration & Pro Sensitivity Suite v2.0</p>
+        <p class="sub" id="welcome-msg" style="margin-bottom:0;">Pro Calibration & Sensitivity Suite v3.0</p>
       </div>
 
-      <!-- 1. CALIBRATION MODULES -->
-      <div class="card">
-        <h2>⚡ TOUCH & DRAG MODULES</h2>
-        <div class="toggle-row">
-          <div>
-            <div class="t-title">Headshot Drag Stabilizer</div>
-            <div class="t-desc">Smooths vertical swipe acceleration curve</div>
+      <!-- NAVIGATION TABS -->
+      <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchTab('sensi', this)">🎯 SENSI</button>
+        <button class="nav-tab" onclick="switchTab('guns', this)">🔫 GUNS</button>
+        <button class="nav-tab" onclick="switchTab('profile', this)">📲 PROFILE</button>
+        <button class="nav-tab" onclick="switchTab('guide', this)">⚙️ GUIDE</button>
+      </div>
+
+      <!-- TAB 1: BRAND & DEVICE SENSITIVITY + MODULES -->
+      <div id="tab-sensi">
+        <div class="card">
+          <h2>📱 STEP 1: SELECT YOUR BRAND</h2>
+          <div class="brand-row">
+            <button class="brand-btn active" id="btn-ios" onclick="selectBrand('ios')">🍎 iPhone (iOS)</button>
+            <button class="brand-btn" id="btn-android" onclick="selectBrand('android')">🤖 Android</button>
           </div>
-          <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+
+          <h2>🎯 STEP 2: SELECT EXACT MODEL</h2>
+          <select id="device-select" onchange="updateSensi()"></select>
+
+          <div class="grid-2">
+            <div class="stat-box"><div class="stat-val" id="s-gen">195</div><div class="stat-lbl">General</div></div>
+            <div class="stat-box"><div class="stat-val" id="s-red">190</div><div class="stat-lbl">Red Dot</div></div>
+            <div class="stat-box"><div class="stat-val" id="s-2x">184</div><div class="stat-lbl">2x Scope</div></div>
+            <div class="stat-box"><div class="stat-val" id="s-4x">176</div><div class="stat-lbl">4x Scope</div></div>
+          </div>
+          <div class="grid-2">
+            <div class="stat-box"><div class="stat-val" id="s-btn" style="color:#c084fc;">44%</div><div class="stat-lbl">Fire Button Size</div></div>
+            <div class="stat-box"><div class="stat-val" id="s-dpi" style="color:#10b981; font-size:15px; padding-top:5px;">Default / Single</div><div class="stat-lbl">Cursor / DPI</div></div>
+          </div>
+
+          <button class="btn" onclick="applySettings()">⚡ APPLY & LOCK SETTINGS</button>
+          <button class="btn btn-secondary" onclick="copySensi()">📋 COPY SENSITIVITY VALUES</button>
         </div>
-        <div class="toggle-row">
-          <div>
-            <div class="t-title">120Hz Touch Sampling Boost</div>
-            <div class="t-desc">Reduces screen touch-to-fire input delay</div>
+
+        <div class="card">
+          <h2>⚡ AIM & TOUCH MODULES</h2>
+          <div class="toggle-row">
+            <div>
+              <div class="t-title">Headshot Drag Stabilizer</div>
+              <div class="t-desc">Calibrates vertical swipe curve for one-taps</div>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
           </div>
-          <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
-        </div>
-        <div class="toggle-row">
-          <div>
-            <div class="t-title">Over-Drag Recoil Limiter</div>
-            <div class="t-desc">Prevents crosshair lock above head hitbox</div>
+          <div class="toggle-row">
+            <div>
+              <div class="t-title">Touch Sampling Response</div>
+              <div class="t-desc">Optimizes screen touch-to-fire timing</div>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
           </div>
-          <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
-        </div>
-        <div class="toggle-row">
-          <div>
-            <div class="t-title">Anti-Lag Frame Pacing</div>
-            <div class="t-desc">Stabilizes FPS during close-range rush fights</div>
+          <div class="toggle-row">
+            <div>
+              <div class="t-title">Over-Drag Recoil Limiter</div>
+              <div class="t-desc">Stops crosshair from flying above head</div>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
           </div>
-          <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          <div class="toggle-row">
+            <div>
+              <div class="t-title">Close-Range FPS Pacing</div>
+              <div class="t-desc">Smooth frame stability in custom rooms</div>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
         </div>
       </div>
 
-      <!-- 2. DEVICE SENSITIVITY GENERATOR + COPY -->
-      <div class="card">
-        <h2>🎯 0–200 PRO SENSITIVITY</h2>
-        <select id="device-select" onchange="updateSensi()">
-          <option value="ip_pro">iPhone 13 / 14 / 15 / 16 Pro (120Hz ProMotion)</option>
-          <option value="ip_std" selected>iPhone 11 / 12 / 13 / 14 / 15 / 16 (60Hz)</option>
-          <option value="ip_old">iPhone X / XS / XR / SE (60Hz Compact)</option>
-          <option value="and_high">Android Gaming (120Hz / 144Hz AMOLED)</option>
-          <option value="and_mid">Android Standard (60Hz / 90Hz)</option>
-        </select>
+      <!-- TAB 2: WEAPON DRAG & ONE-TAP GUIDE -->
+      <div id="tab-guns" class="hidden">
+        <div class="card">
+          <h2>🔫 WEAPON ONE-TAP & DRAG CURVES</h2>
+          <p class="sub">Optimal drag speed and aim placement calibrated for your selected device.</p>
 
-        <div class="grid-2">
-          <div class="stat-box"><div class="stat-val" id="s-gen">195</div><div class="stat-lbl">General</div></div>
-          <div class="stat-box"><div class="stat-val" id="s-red">190</div><div class="stat-lbl">Red Dot</div></div>
-          <div class="stat-box"><div class="stat-val" id="s-2x">184</div><div class="stat-lbl">2x Scope</div></div>
-          <div class="stat-box"><div class="stat-val" id="s-4x">176</div><div class="stat-lbl">4x Scope</div></div>
-        </div>
-        <div class="grid-2">
-          <div class="stat-box"><div class="stat-val" id="s-btn" style="color:#c084fc;">44%</div><div class="stat-lbl">Fire Button Size</div></div>
-          <div class="stat-box"><div class="stat-val" id="s-dpi" style="color:#10b981; font-size:17px; padding-top:4px;">Default / Single</div><div class="stat-lbl">Cursor / DPI</div></div>
-        </div>
+          <!-- M1887 -->
+          <div class="gun-card">
+            <div class="gun-header">
+              <div class="gun-name">
+                <svg width="26" height="14" viewBox="0 0 64 28" fill="none"><rect x="4" y="8" width="44" height="5" rx="1.5" fill="#38bdf8"/><rect x="14" y="13" width="22" height="4" rx="1" fill="#8b5cf6"/><path d="M46 10L60 15L57 22L43 15Z" fill="#c084fc"/></svg>
+                M1887 (One-Tap Shotgun)
+              </div>
+              <span class="gun-tag">CLOSE RANGE</span>
+            </div>
+            <div class="gun-stats">
+              <div class="g-pill"><span>Drag Speed</span><strong>Fast J-Drag</strong></div>
+              <div class="g-pill"><span>Aim Point</span><strong>Below Feet</strong></div>
+              <div class="g-pill"><span>Fire Btn</span><strong>44% – 46%</strong></div>
+            </div>
+          </div>
 
-        <button class="btn" onclick="applySettings()">⚡ APPLY & LOCK SETTINGS</button>
-        <button class="btn btn-secondary" onclick="copySensi()">📋 COPY SENSITIVITY VALUES</button>
+          <!-- Desert Eagle -->
+          <div class="gun-card">
+            <div class="gun-header">
+              <div class="gun-name">
+                <svg width="24" height="16" viewBox="0 0 48 32" fill="none"><rect x="8" y="6" width="32" height="8" rx="2" fill="#38bdf8"/><path d="M12 14H22L18 27H9L12 14Z" fill="#c084fc"/></svg>
+                Desert Eagle (1-Tap)
+              </div>
+              <span class="gun-tag">CLASH SQUAD</span>
+            </div>
+            <div class="gun-stats">
+              <div class="g-pill"><span>Drag Speed</span><strong>Medium-Fast</strong></div>
+              <div class="g-pill"><span>Aim Point</span><strong>Chest Level</strong></div>
+              <div class="g-pill"><span>Delay</span><strong>0.35s Tap</strong></div>
+            </div>
+          </div>
+
+          <!-- MP40 -->
+          <div class="gun-card">
+            <div class="gun-header">
+              <div class="gun-name">
+                <svg width="26" height="16" viewBox="0 0 64 32" fill="none"><rect x="10" y="8" width="38" height="6" rx="1.5" fill="#38bdf8"/><rect x="26" y="14" width="5" height="14" rx="1" fill="#10b981"/><path d="M14 14H20L17 25H11L14 14Z" fill="#c084fc"/></svg>
+                MP40 (Cobra / Evo)
+              </div>
+              <span class="gun-tag">RUSH SMG</span>
+            </div>
+            <div class="gun-stats">
+              <div class="g-pill"><span>Drag Speed</span><strong>Straight Up</strong></div>
+              <div class="g-pill"><span>Burst</span><strong>5–7 Bullets</strong></div>
+              <div class="g-pill"><span>Red Dot</span><strong>185 – 192</strong></div>
+            </div>
+          </div>
+
+          <!-- Woodpecker / AC80 -->
+          <div class="gun-card" style="margin-bottom:0;">
+            <div class="gun-header">
+              <div class="gun-name">
+                <svg width="28" height="14" viewBox="0 0 68 28" fill="none"><rect x="2" y="9" width="50" height="4" rx="1" fill="#38bdf8"/><rect x="22" y="5" width="14" height="3" rx="1" fill="#f59e0b"/><path d="M50 10L65 14L62 21L47 14Z" fill="#c084fc"/></svg>
+                Woodpecker / AC80
+              </div>
+              <span class="gun-tag">MID / LONG</span>
+            </div>
+            <div class="gun-stats">
+              <div class="g-pill"><span>Drag Speed</span><strong>Smooth Slow</strong></div>
+              <div class="g-pill"><span>Aim Point</span><strong>Neck / White</strong></div>
+              <div class="g-pill"><span>2x / 4x</span><strong>175 – 184</strong></div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- 3. iOS PROFILE DOWNLOAD (.mobileconfig) -->
-      <div class="card">
-        <h2>📲 iOS SYSTEM CALIBRATION PROFILE</h2>
-        <p class="sub" style="margin-bottom:12px;">Install the verified RAYAN X Touch Response profile into iPhone Settings (100% No-Ban).</p>
-        <button class="btn btn-ios" onclick="downloadProfile()">⬇️ INSTALL iOS PROFILE (.mobileconfig)</button>
-        <p style="font-size:11px; color:var(--muted); margin-top:9px; line-height:1.4;">
-          After tapping Download: Open <strong>Settings → General → VPN & Device Management</strong> → Tap <strong>RAYAN X VIP Calibration</strong> → Install.
-        </p>
+      <!-- TAB 3: iOS PROFILE DOWNLOAD -->
+      <div id="tab-profile" class="hidden">
+        <div class="card">
+          <h2>📲 iOS SYSTEM CALIBRATION PROFILE</h2>
+          <p class="sub">Install the official RAYAN X VIP Web Clip & Calibration profile into iPhone Settings (100% No-Ban).</p>
+          <button class="btn btn-ios" onclick="downloadProfile()">⬇️ INSTALL iOS PROFILE (.mobileconfig)</button>
+          <div class="guide-item" style="margin-top:12px;">
+            <strong>Safari Instructions:</strong> Tap Download → Tap <strong>Allow</strong> → Open iPhone <strong>Settings → General → VPN & Device Management</strong> → Tap <strong>RAYAN X VIP CALIBRATION</strong> → Install.
+          </div>
+          <div class="guide-item" style="margin-bottom:0; border-left-color:#10b981;">
+            <strong>Chrome / Google App Users:</strong> Open the <strong>Files</strong> app → <strong>Downloads</strong> → Tap <code>RAYANX_VIP_Calibration.mobileconfig</code> → Then open <strong>Settings → General → VPN & Device Management</strong> to Install.
+          </div>
+        </div>
       </div>
 
-      <!-- 4. IPHONE TOUCH & MOTION OPTIMIZATION GUIDE -->
-      <div class="card">
-        <h2>⚙️ iPHONE TOUCH OPTIMIZATION GUIDE</h2>
-        <div class="guide-item">
-          <strong>1. Touch Accommodations:</strong> Settings → Accessibility → Touch → Touch Accommodations → <strong>ON</strong> (Hold Duration: <strong>0.10s</strong>, Tap Assistance: <strong>Use Initial Touch Location</strong>).
-        </div>
-        <div class="guide-item">
-          <strong>2. AssistiveTouch Tracking:</strong> Settings → Accessibility → Touch → AssistiveTouch → Set <strong>Tracking Sensitivity</strong> to <strong>75%–85%</strong> for faster vertical drag.
-        </div>
-        <div class="guide-item">
-          <strong>3. Haptic Touch Speed:</strong> Settings → Accessibility → Touch → Haptic Touch → Set to <strong>Fast</strong> to minimize screen press delay.
-        </div>
-        <div class="guide-item">
-          <strong>4. Frame Stability:</strong> Keep <strong>Low Power Mode OFF</strong> while playing so iOS doesn't throttle CPU/touch polling rate.
+      <!-- TAB 4: IPHONE TOUCH OPTIMIZATION GUIDE -->
+      <div id="tab-guide" class="hidden">
+        <div class="card">
+          <h2>⚙️ iPHONE REAL TOUCH OPTIMIZATION</h2>
+          <p class="sub">Apply these 4 iOS system settings to reduce touch input lag and smooth vertical drag:</p>
+          <div class="guide-item">
+            <strong>1. Touch Accommodations:</strong> Settings → Accessibility → Touch → Touch Accommodations → <strong>ON</strong> (Hold Duration: <strong>0.10s</strong>, Tap Assistance: <strong>Use Initial Touch Location</strong>).
+          </div>
+          <div class="guide-item">
+            <strong>2. AssistiveTouch Tracking:</strong> Settings → Accessibility → Touch → AssistiveTouch → Set <strong>Tracking Sensitivity</strong> to <strong>75%–85%</strong> for faster vertical drag.
+          </div>
+          <div class="guide-item">
+            <strong>3. Haptic Touch Speed:</strong> Settings → Accessibility → Touch → Haptic Touch → Set to <strong>Fast</strong> to minimize screen press delay.
+          </div>
+          <div class="guide-item" style="margin-bottom:0;">
+            <strong>4. Frame Stability:</strong> Keep <strong>Low Power Mode OFF</strong> while playing so iOS doesn't throttle CPU & touch polling rate.
+          </div>
         </div>
       </div>
     </div>
@@ -276,7 +444,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const firebaseConfig = {
+    const firebaseConfig = {
       apiKey: "AIzaSyB1Y2WiDdjYXPB4Z-yKNzitcKeG7SHhEaM",
       authDomain: "rayanx-panel.firebaseapp.com",
       projectId: "rayanx-panel",
@@ -288,7 +456,6 @@ const firebaseConfig = {
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // Generate or retrieve unique Device ID
     function getDeviceId() {
       let id = localStorage.getItem("rx_device_id");
       if (!id) {
@@ -360,9 +527,9 @@ const firebaseConfig = {
       location.reload();
     };
 
-    // Auto-login if already verified
     window.addEventListener("DOMContentLoaded", () => {
       generateAppIcon();
+      selectBrand("ios");
       const saved = localStorage.getItem("rx_saved_key");
       if (saved) {
         document.getElementById("key-input").value = saved;
@@ -372,38 +539,75 @@ const firebaseConfig = {
   </script>
 
   <script>
-    const presets = {
-      ip_pro:   { gen: 188, red: 182, s2: 175, s4: 168, btn: "46%", dpi: "Refined (120Hz)" },
-      ip_std:   { gen: 195, red: 190, s2: 184, s4: 176, btn: "44%", dpi: "Default / Single" },
-      ip_old:   { gen: 198, red: 194, s2: 188, s4: 180, btn: "42%", dpi: "Fast Tracking" },
-      and_high: { gen: 191, red: 185, s2: 178, s4: 170, btn: "45%", dpi: "520 DPI" },
-      and_mid:  { gen: 197, red: 192, s2: 186, s4: 179, btn: "43%", dpi: "580 DPI" }
+    const deviceModels = {
+      ios: [
+        { id: "ip16pm", name: "iPhone 15 Pro / 15 Pro Max / 16 Pro / 16 Pro Max (120Hz)", gen: 187, red: 181, s2: 174, s4: 167, btn: "46%", dpi: "Refined (120Hz)" },
+        { id: "ip13pm", name: "iPhone 13 Pro / 13 Pro Max / 14 Pro / 14 Pro Max (120Hz)", gen: 189, red: 183, s2: 176, s4: 169, btn: "45%", dpi: "Refined (120Hz)" },
+        { id: "ip15",   name: "iPhone 15 / 15 Plus / 16 / 16 Plus (60Hz)", gen: 194, red: 189, s2: 183, s4: 175, btn: "44%", dpi: "Default / Single" },
+        { id: "ip13",   name: "iPhone 13 / 13 Mini / 14 / 14 Plus (60Hz)", gen: 195, red: 190, s2: 184, s4: 176, btn: "44%", dpi: "Default / Single" },
+        { id: "ip11",   name: "iPhone 11 / 11 Pro / 12 / 12 Pro / 12 Mini (60Hz)", gen: 197, red: 192, s2: 186, s4: 178, btn: "43%", dpi: "Fast Tracking" },
+        { id: "ipx",    name: "iPhone X / XS / XS Max / XR / SE (Compact 60Hz)", gen: 199, red: 195, s2: 189, s4: 181, btn: "42%", dpi: "Fast Tracking" }
+      ],
+      android: [
+        { id: "rog",    name: "ROG / RedMagic / Poco F-Series / OnePlus (120Hz–144Hz)", gen: 188, red: 182, s2: 175, s4: 168, btn: "46%", dpi: "500 DPI" },
+        { id: "sams",   name: "Samsung Galaxy S-Series / A54 / A55 / A34 (120Hz)", gen: 191, red: 185, s2: 179, s4: 171, btn: "45%", dpi: "530 DPI" },
+        { id: "xiaomi", name: "Redmi Note / Poco X-Series / Realme (90Hz–120Hz)", gen: 194, red: 188, s2: 182, s4: 174, btn: "44%", dpi: "560 DPI" },
+        { id: "vivo",   name: "Vivo / Oppo / Motorola / Huawei (60Hz–90Hz)", gen: 197, red: 192, s2: 186, s4: 178, btn: "43%", dpi: "580 DPI" },
+        { id: "low",    name: "Android 3GB / 4GB RAM Standard (60Hz)", gen: 200, red: 196, s2: 190, s4: 182, btn: "41%", dpi: "600 DPI" }
+      ]
     };
 
+    let currentBrand = "ios";
+
+    function selectBrand(brand) {
+      currentBrand = brand;
+      document.getElementById("btn-ios").classList.toggle("active", brand === "ios");
+      document.getElementById("btn-android").classList.toggle("active", brand === "android");
+
+      const sel = document.getElementById("device-select");
+      sel.innerHTML = "";
+      deviceModels[brand].forEach((m, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = m.name;
+        sel.appendChild(opt);
+      });
+      updateSensi();
+    }
+
     function updateSensi() {
-      const val = document.getElementById("device-select").value;
-      const p = presets[val];
-      document.getElementById("s-gen").textContent = p.gen;
-      document.getElementById("s-red").textContent = p.red;
-      document.getElementById("s-2x").textContent = p.s2;
-      document.getElementById("s-4x").textContent = p.s4;
-      document.getElementById("s-btn").textContent = p.btn;
-      document.getElementById("s-dpi").textContent = p.dpi;
+      const idx = document.getElementById("device-select").value || 0;
+      const m = deviceModels[currentBrand][idx];
+      document.getElementById("s-gen").textContent = m.gen;
+      document.getElementById("s-red").textContent = m.red;
+      document.getElementById("s-2x").textContent = m.s2;
+      document.getElementById("s-4x").textContent = m.s4;
+      document.getElementById("s-btn").textContent = m.btn;
+      document.getElementById("s-dpi").textContent = m.dpi;
+    }
+
+    function switchTab(tabName, btnEl) {
+      ["sensi", "guns", "profile", "guide"].forEach(t => {
+        document.getElementById("tab-" + t).classList.add("hidden");
+      });
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
     }
 
     function applySettings() {
-      alert("✅ RAYAN X Calibration Applied!\nOpen Free Fire & set the above sensitivity values.");
+      alert("✅ RAYAN X v3.0 Calibration Locked!\nOpen Free Fire & apply the sensitivity values.");
     }
 
     function copySensi() {
       const dev = document.getElementById("device-select").selectedOptions[0].text;
-      const text = `🔥 RAYAN X VIP SENSITIVITY (${dev})\n• General: ${document.getElementById("s-gen").textContent}\n• Red Dot: ${document.getElementById("s-red").textContent}\n• 2x Scope: ${document.getElementById("s-2x").textContent}\n• 4x Scope: ${document.getElementById("s-4x").textContent}\n• Fire Button: ${document.getElementById("s-btn").textContent}\n• Cursor/DPI: ${document.getElementById("s-dpi").textContent}`;
+      const text = `🔥 RAYAN X VIP v3.0 SENSITIVITY\n📱 Device: ${dev}\n• General: ${document.getElementById("s-gen").textContent}\n• Red Dot: ${document.getElementById("s-red").textContent}\n• 2x Scope: ${document.getElementById("s-2x").textContent}\n• 4x Scope: ${document.getElementById("s-4x").textContent}\n• Fire Button: ${document.getElementById("s-btn").textContent}\n• Cursor/DPI: ${document.getElementById("s-dpi").textContent}`;
       navigator.clipboard.writeText(text).then(() => {
         alert("📋 Sensitivity values copied to clipboard!");
       });
     }
 
-    // Generate & download valid iOS .mobileconfig profile
     function downloadProfile() {
       const uuid1 = crypto.randomUUID ? crypto.randomUUID() : "8F4E2A10-9B3C-4D7E-A123-456789ABCDEF";
       const uuid2 = crypto.randomUUID ? crypto.randomUUID() : "1A2B3C4D-5E6F-7081-92A3-B4C5D6E7F809";
@@ -466,7 +670,6 @@ const firebaseConfig = {
       URL.revokeObjectURL(url);
     }
 
-    // Generate Custom RAYAN X Home Screen Icon dynamically
     function generateAppIcon() {
       const canvas = document.createElement("canvas");
       canvas.width = 180;
@@ -491,7 +694,7 @@ const firebaseConfig = {
 
       ctx.fillStyle = "#38bdf8";
       ctx.font = "800 18px -apple-system, sans-serif";
-      ctx.fillText("VIP PANEL", 90, 128);
+      ctx.fillText("VIP v3.0", 90, 128);
 
       document.getElementById("apple-icon").href = canvas.toDataURL("image/png");
     }
