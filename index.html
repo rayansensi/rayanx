@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>RAYAN X • VIP PANEL</title>
+  <style>
+    :root {
+      --bg: #06070c;
+      --card: rgba(18, 21, 35, 0.88);
+      --border: rgba(139, 92, 246, 0.3);
+      --primary: #8b5cf6;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1b1442 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 15px 45px;
+    }
+    .container { max-width: 440px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    .brand { text-align: center; margin-bottom: 18px; }
+    .brand h1 {
+      font-size: 26px; font-weight: 900; letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #c084fc, #38bdf8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .tag {
+      display: inline-block; margin-top: 6px; font-size: 10.5px; font-weight: 800;
+      letter-spacing: 1px; color: var(--green); background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35); padding: 4px 12px; border-radius: 999px;
+    }
+    input, select {
+      width: 100%; background: rgba(9, 11, 20, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.25); color: #fff;
+      padding: 14px; border-radius: 13px; font-size: 14px; margin-bottom: 12px; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+    .btn {
+      width: 100%; padding: 15px; border: none; border-radius: 13px;
+      font-size: 14px; font-weight: 800; letter-spacing: 0.7px; cursor: pointer;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #fff;
+      box-shadow: 0 6px 22px rgba(124, 58, 237, 0.4);
+    }
+    .btn:active { transform: scale(0.98); }
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .toggle-row:last-child { border-bottom: none; }
+    .t-title { font-size: 14px; font-weight: 700; }
+    .t-desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .switch { position: relative; width: 48px; height: 26px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background-color: #1e293b; border-radius: 999px; transition: 0.3s;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px;
+      background-color: white; border-radius: 50%; transition: 0.3s;
+    }
+    input:checked + .slider { background: linear-gradient(135deg, #8b5cf6, #06b6d4); }
+    input:checked + .slider:before { transform: translateX(22px); }
+    .sensi-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;
+    }
+    .sensi-item {
+      background: rgba(9, 11, 20, 0.85); border: 1px solid rgba(139, 92, 246, 0.22);
+      border-radius: 12px; padding: 11px; text-align: center;
+    }
+    .sensi-val { font-size: 20px; font-weight: 900; color: #38bdf8; }
+    .sensi-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .status-bar {
+      display: flex; justify-content: space-between; font-size: 11.5px;
+      color: var(--muted); background: rgba(9, 11, 20, 0.8);
+      padding: 10px 14px; border-radius: 12px; margin-bottom: 14px;
+    }
+    #panelView { display: none; }
+    #loginView { margin-top: 45px; }
+    .err { color: #f87171; font-size: 12px; text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- LOGIN / KEY GATE -->
+    <div id="loginView" class="card">
+      <div class="brand">
+        <h1>RAYAN X VIP</h1>
+        <div class="tag">100% SAFE • NO-BAN CLOUD CALIBRATION</div>
+      </div>
+      <p style="font-size: 13px; color: var(--muted); text-align: center; margin-bottom: 16px;">
+        Enter your VIP License Key to unlock device sensitivity & touch calibration modules.
+      </p>
+      <input type="text" id="licenseInput" placeholder="RAYANX-XXXX-XXXX-XXXX" style="text-align:center; font-family:monospace; font-weight:700; letter-spacing:1px;" />
+      <button class="btn" id="verifyBtn" onclick="verifyKey()">ACTIVATE VIP PANEL 🚀</button>
+      <div id="errMsg" class="err"></div>
+    </div>
+
+    <!-- UNLOCKED CUSTOMER PANEL -->
+    <div id="panelView">
+      <div class="brand">
+        <h1>RAYAN X VIP</h1>
+        <div class="tag">● LICENSE VERIFIED • DEVICE LOCKED</div>
+      </div>
+
+      <div class="status-bar">
+        <span>👤 <b id="userLabel">VIP</b></span>
+        <span>⏳ Exp: <b id="expLabel">--</b></span>
+      </div>
+
+      <div class="card">
+        <div style="font-size: 12px; font-weight: 800; color: #c4b5fd; letter-spacing: 0.8px; margin-bottom: 6px;">
+          🎯 TOUCH & AIM CALIBRATION MODULES
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="t-title">Headshot Drag Stabilizer</div>
+            <div class="t-desc">Smooths vertical swipe acceleration curve</div>
+          </div>
+          <label class="switch"><input type="checkbox" checked onchange="toast('Drag Stabilizer Updated')"><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="t-title">120Hz Touch Sampling Boost</div>
+            <div class="t-desc">Reduces screen touch-to-fire input delay</div>
+          </div>
+          <label class="switch"><input type="checkbox" checked onchange="toast('Touch Sampling Boosted')"><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="t-title">Over-Drag Recoil Limiter</div>
+            <div class="t-desc">Prevents crosshair lock above head hitbox</div>
+          </div>
+          <label class="switch"><input type="checkbox" onchange="toast('Recoil Limiter Active')"><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="t-title">Anti-Lag Frame Pacing</div>
+            <div class="t-desc">Stabilizes FPS during close-range rush fights</div>
+          </div>
+          <label class="switch"><input type="checkbox" checked onchange="toast('Frame Pacing Enabled')"><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size: 12px; font-weight: 800; color: #38bdf8; letter-spacing: 0.8px; margin-bottom: 10px;">
+          📱 DEVICE SENSITIVITY GENERATOR (0–200)
+        </div>
+        <select id="deviceModel" onchange="calcSensi()">
+          <option value="iphone_pro">iPhone 13 / 14 / 15 / 16 Pro (120Hz)</option>
+          <option value="iphone_std">iPhone 11 / 12 / 13 / 14 / 15 / 16 (60Hz)</option>
+          <option value="iphone_old">iPhone X / XR / XS / SE</option>
+          <option value="android_high">Android Gaming (8GB+ RAM / 120Hz)</option>
+          <option value="android_mid">Android Standard (4GB–6GB RAM)</option>
+        </select>
+
+        <div class="sensi-grid" id="sensiOutput"></div>
+
+        <button class="btn" style="margin-top: 14px;" onclick="applyConfig()">⚡ APPLY & LOCK SETTINGS</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB1Y2WiDdjYXPB4Z-yKNzitcKeG7SHhEaM",
+      authDomain: "rayanx-panel.firebaseapp.com",
+      projectId: "rayanx-panel",
+      storageBucket: "rayanx-panel.firebasestorage.app",
+      messagingSenderId: "386592667599",
+      appId: "1:386592667599:web:7699b72f43db02d09684ba"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    function getDeviceId() {
+      let id = localStorage.getItem("rx_device_id");
+      if (!id) {
+        id = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase();
+        localStorage.setItem("rx_device_id", id);
+      }
+      return id;
+    }
+
+    window.verifyKey = async (savedKey = null) => {
+      const key = (savedKey || document.getElementById("licenseInput").value).trim().toUpperCase();
+      const errEl = document.getElementById("errMsg");
+      const btn = document.getElementById("verifyBtn");
+
+      if (!key) { errEl.innerText = "Please enter a VIP key."; return; }
+      errEl.innerText = "";
+      if (btn) { btn.disabled = true; btn.innerText = "VERIFYING CLOUD LICENSE..."; }
+
+      try {
+        const ref = doc(db, "vip_keys", key);
+        const snap = await getDoc(ref);
+
+        if (!snap.exists()) {
+          throw new Error("Invalid License Key!");
+        }
+
+        const data = snap.data();
+        if (data.status !== "active") {
+          throw new Error("This key has been revoked by Admin.");
+        }
+        if (Date.now() > data.expiresAt) {
+          throw new Error("Your VIP License has expired!");
+        }
+
+        const myDevice = getDeviceId();
+        if (!data.deviceId) {
+          await updateDoc(ref, { deviceId: myDevice });
+        } else if (data.deviceId !== myDevice) {
+          throw new Error("Key is locked to another device! Contact RAYAN X.");
+        }
+
+        localStorage.setItem("rx_saved_key", key);
+        document.getElementById("userLabel").innerText = data.customer;
+        document.getElementById("expLabel").innerText = new Date(data.expiresAt).toLocaleDateString();
+        document.getElementById("loginView").style.display = "none";
+        document.getElementById("panelView").style.display = "block";
+        calcSensi();
+      } catch (e) {
+        localStorage.removeItem("rx_saved_key");
+        document.getElementById("loginView").style.display = "block";
+        document.getElementById("panelView").style.display = "none";
+        errEl.innerText = e.message;
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerText = "ACTIVATE VIP PANEL 🚀"; }
+      }
+    };
+
+    const presets = {
+      iphone_pro: { gen: 188, red: 182, x2: 175, x4: 168, btn: "46%" },
+      iphone_std: { gen: 195, red: 190, x2: 184, x4: 176, btn: "44%" },
+      iphone_old: { gen: 198, red: 194, x2: 188, x4: 180, btn: "42%" },
+      android_high: { gen: 192, red: 186, x2: 178, x4: 170, btn: "48%" },
+      android_mid: { gen: 200, red: 196, x2: 190, x4: 184, btn: "45%" }
+    };
+
+    window.calcSensi = () => {
+      const p = presets[document.getElementById("deviceModel").value];
+      document.getElementById("sensiOutput").innerHTML = `
+        <div class="sensi-item"><div class="sensi-val">${p.gen}</div><div class="sensi-lbl">General</div></div>
+        <div class="sensi-item"><div class="sensi-val">${p.red}</div><div class="sensi-lbl">Red Dot</div></div>
+        <div class="sensi-item"><div class="sensi-val">${p.x2}</div><div class="sensi-lbl">2x Scope</div></div>
+        <div class="sensi-item"><div class="sensi-val">${p.x4}</div><div class="sensi-lbl">4x Scope</div></div>
+        <div class="sensi-item" style="grid-column: span 2;"><div class="sensi-val">${p.btn}</div><div class="sensi-lbl">Optimal Fire Button Size</div></div>
+      `;
+    };
+
+    window.applyConfig = () => {
+      alert("✅ RAYAN X Calibration Applied!\nOpen Free Fire & set the above sensitivity values.");
+    };
+
+    window.toast = (msg) => console.log(msg);
+
+    const existing = localStorage.getItem("rx_saved_key");
+    if (existing) verifyKey(existing);
+  </script>
+</body>
+</html>
