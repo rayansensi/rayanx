@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAYAN X - Pro Phone Optimization</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body {
+            background: #09090d;
+            color: #fff;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: #12121a;
+            border: 1px solid #ff2a2a;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 0 25px rgba(255, 42, 42, 0.2);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 1px solid #252533;
+            padding-bottom: 15px;
+            margin-bottom: 18px;
+        }
+        .header h2 { margin: 0; color: #ff2a2a; letter-spacing: 1px; font-size: 20px; }
+        .header p { margin: 5px 0 0; font-size: 12px; color: #888; }
+        
+        .platform-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: #1a1a24;
+            border: 1px solid #2e2e3e;
+            color: #aaa;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tab-btn.active {
+            background: #ff2a2a;
+            color: #fff;
+            border-color: #ff2a2a;
+            box-shadow: 0 0 12px rgba(255, 42, 42, 0.4);
+        }
+        
+        label { display: block; font-size: 13px; color: #bbb; margin-bottom: 6px; }
+        select {
+            width: 100%;
+            padding: 12px;
+            background: #1a1a24;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            outline: none;
+        }
+        
+        .gen-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #ff2a2a, #cc0000);
+            border: none;
+            color: #fff;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+        .gen-btn:active { transform: scale(0.98); }
+
+        #resultBox {
+            display: none;
+            margin-top: 20px;
+            background: #171722;
+            border: 1px solid #2e2e3e;
+            border-radius: 12px;
+            padding: 15px;
+        }
+        .section-title {
+            color: #00ffcc;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #242433;
+            font-size: 13px;
+        }
+        .stat-row:last-child { border-bottom: none; }
+        .val { color: #ff2a2a; font-weight: bold; }
+        .sys-step {
+            background: #1e1e2b;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            color: #ddd;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        .copy-btn {
+            width: 100%;
+            margin-top: 12px;
+            padding: 11px;
+            background: #00ffcc;
+            color: #09090d;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #777;
+            font-size: 12px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>RAYAN X OPTIMIZER PRO</h2>
+        <p>100% Real Device Calibration • Zero Ban Risk</p>
+    </div>
+
+    <!-- Platform Selector -->
+    <div class="platform-tabs">
+        <button class="tab-btn active" id="btnAndroid" onclick="selectPlatform('android')">🤖 ANDROID</button>
+        <button class="tab-btn" id="btnIos" onclick="selectPlatform('ios')">🍎 IPHONE (iOS)</button>
+    </div>
+
+    <!-- Device Model Selector -->
+    <label for="deviceModel">ඔබේ ෆෝන් වර්ගය තෝරන්න (Select Device):</label>
+    <select id="deviceModel"></select>
+
+    <button class="gen-btn" onclick="generateOptimization()">GENERATE PRO OPTIMIZATION</button>
+
+    <!-- Result Area -->
+    <div id="resultBox">
+        <div class="section-title">🎯 In-Game Sensitivity (0 - 200)</div>
+        <div id="sensiList"></div>
+
+        <div class="section-title" style="margin-top:15px;">⚙️ Phone System Optimization</div>
+        <div id="sysSteps"></div>
+
+        <button class="copy-btn" onclick="copySettings()">📋 COPY SETTINGS FOR FRIENDS</button>
+    </div>
+
+    <a href="index.html" class="back-link">← ආපසු ප්‍රධාන පැනල් එකට (Back to Main Panel)</a>
+</div>
+
+<script>
+    let currentPlatform = 'android';
+
+    const deviceDatabase = {
+        android: {
+            "samsung_high": {
+                name: "Samsung Galaxy (S / A50-A73 / M Series)",
+                sensi: { General: 192, RedDot: 184, Scope2x: 175, Scope4x: 165, FireBtn: "44%" },
+                steps: [
+                    "1. <b>Pointer Speed:</b> Settings → General Management → Mouse and Trackpad → Pointer Speed <b>Full (Max)</b> කරන්න.",
+                    "2. <b>Developer DPI:</b> Smallest Width (DPI) අගය තියෙන ගාණට වඩා <b>+65</b> ක් වැඩි කරන්න (උදා: 411 → 476).",
+                    "3. <b>Animations:</b> Window, Transition, Animator Scales 3ම <b>Off</b> කරන්න.",
+                    "4. <b>Game Booster:</b> Samsung Game Booster වල <b>Performance Mode</b> දාන්න."
+                ]
+            },
+            "xiaomi_poco": {
+                name: "Xiaomi / Redmi / Poco (All Models)",
+                sensi: { General: 196, RedDot: 188, Scope2x: 178, Scope4x: 168, FireBtn: "42%" },
+                steps: [
+                    "1. <b>Game Turbo Touch:</b> Game Turbo → Settings → Additional Settings → Touch Response & Sensitivity <b>Max</b> කරන්න.",
+                    "2. <b>Developer DPI:</b> Smallest Width (DPI) අගය <b>+70</b> කින් වැඩි කරන්න (උදා: 392 → 462).",
+                    "3. <b>Pointer Speed:</b> Additional Settings → Languages & Input → Pointer Speed <b>Max</b> දාන්න.",
+                    "4. <b>Background Limit:</b> Developer Options වල Background Process Limit → <b>At most 2 processes</b> දාන්න."
+                ]
+            },
+            "moto_vivo_oppo": {
+                name: "Motorola / Vivo / Oppo / Realme",
+                sensi: { General: 194, RedDot: 186, Scope2x: 176, Scope4x: 164, FireBtn: "45%" },
+                steps: [
+                    "1. <b>Touch & Hold Delay:</b> Accessibility → Timing Controls → Touch & Hold Delay <b>Short</b> දාන්න.",
+                    "2. <b>Pointer Speed:</b> System → Languages & Input → Pointer Speed <b>100% (Max)</b> කරන්න.",
+                    "3. <b>Developer DPI:</b> Smallest Width (DPI) <b>+60</b> ක් වැඩි කරන්න.",
+                    "4. <b>Battery Saver:</b> ගේම් එකට යද්දී Battery Saver <b>OFF</b> කර Moto Gametime / Ultra Game Mode ON කරන්න."
+                ]
+            },
+            "low_ram_android": {
+                name: "2GB / 3GB / 4GB RAM Low-End Android",
+                sensi: { General: 200, RedDot: 195, Scope2x: 185, Scope4x: 175, FireBtn: "48%" },
+                steps: [
+                    "1. <b>Graphics:</b> In-game Display → <b>Smooth</b> + High FPS <b>Normal/High</b> දාන්න (Lag නැති වෙන්න).",
+                    "2. <b>Developer DPI:</b> Smallest Width <b>+80</b> ක් වැඩි කරන්න (Screen drag speed වැඩි කරන්න).",
+                    "3. <b>Animations:</b> Developer Options වල Animation Scales 3ම <b>Animation Off</b> කරන්න.",
+                    "4. <b>Force 4x MSAA:</b> Developer Options වල Force 4x MSAA <b>OFF</b> කරලා තියන්න (FPS drop නවත්වන්න)."
+                ]
+            }
+        },
+        ios: {
+            "iphone_14_15_16": {
+                name: "iPhone 14 / 15 / 16 (Standard, Plus, Pro, Pro Max)",
+                sensi: { General: 188, RedDot: 180, Scope2x: 170, Scope4x: 160, FireBtn: "43%" },
+                steps: [
+                    "1. <b>Tracking Sensitivity:</b> Settings → Accessibility → Touch → AssistiveTouch <b>ON</b> → Tracking Sensitivity <b>100% (Max)</b>.",
+                    "2. <b>Gliding Cursor:</b> Accessibility → Switch Control → Gliding Cursor → Selection Mode: <b>Single</b> | Speed: <b>115</b>.",
+                    "3. <b>Haptic & Touch:</b> Haptic Touch → <b>Fast</b> දාන්න. Touch Accommodations ON කර Hold Duration OFF කරන්න.",
+                    "4. <b>Full FPS:</b> Low Power Mode <b>OFF</b> කර, Reduce Motion <b>ON</b> කරලා ගහන්න."
+                ]
+            },
+            "iphone_11_12_13": {
+                name: "iPhone 11 / 12 / 13 (Mini, Standard, Pro, Pro Max)",
+                sensi: { General: 192, RedDot: 185, Scope2x: 174, Scope4x: 164, FireBtn: "44%" },
+                steps: [
+                    "1. <b>Gliding Cursor:</b> Settings → Accessibility → Switch Control → Gliding Cursor Speed <b>110</b> දාන්න.",
+                    "2. <b>Tracking Speed:</b> AssistiveTouch ON කර Tracking Sensitivity <b>95%–100%</b> අතර තියන්න.",
+                    "3. <b>Background Refresh:</b> Settings → General → Background App Refresh → <b>Off</b> කරන්න (Frame drop නවත්වන්න).",
+                    "4. <b>Reduce Motion:</b> Accessibility → Motion → <b>Reduce Motion ON</b> කරන්න."
+                ]
+            },
+            "iphone_x_xs_xr_8": {
+                name: "iPhone 8 Plus / X / XR / XS / SE",
+                sensi: { General: 198, RedDot: 190, Scope2x: 180, Scope4x: 170, FireBtn: "46%" },
+                steps: [
+                    "1. <b>Gliding Cursor:</b> Switch Control → Gliding Cursor Speed <b>120 (Max)</b> දාන්න (60Hz screen drag speed වැඩි වෙන්න).",
+                    "2. <b>Touch Accommodations:</b> Touch Accommodations ON කර <b>Tap Assistance: Use Initial Touch Location</b> දාන්න.",
+                    "3. <b>Graphics:</b> In-game Display → <b>Standard / Smooth</b> සහ High FPS: <b>High</b> දාන්න.",
+                    "4. <b>Cooling:</b> Phone එක රත් වෙද්දී brightness 70% ට අඩු කරලා ගහන්න (FPS drop නොවෙන්න)."
+                ]
+            }
+        }
+    };
+
+    function selectPlatform(platform) {
+        currentPlatform = platform;
+        document.getElementById('btnAndroid').classList.toggle('active', platform === 'android');
+        document.getElementById('btnIos').classList.toggle('active', platform === 'ios');
+        document.getElementById('resultBox').style.display = 'none';
+
+        const select = document.getElementById('deviceModel');
+        select.innerHTML = '';
+        const devices = deviceDatabase[platform];
+        for (let key in devices) {
+            let opt = document.createElement('option');
+            opt.value = key;
+            opt.innerText = devices[key].name;
+            select.appendChild(opt);
+        }
+    }
+
+    function generateOptimization() {
+        const key = document.getElementById('deviceModel').value;
+        const data = deviceDatabase[currentPlatform][key];
+
+        document.getElementById('sensiList').innerHTML = `
+            <div class="stat-row"><span>General Sensitivity</span><span class="val">${data.sensi.General}</span></div>
+            <div class="stat-row"><span>Red Dot</span><span class="val">${data.sensi.RedDot}</span></div>
+            <div class="stat-row"><span>2x Scope</span><span class="val">${data.sensi.Scope2x}</span></div>
+            <div class="stat-row"><span>4x Scope</span><span class="val">${data.sensi.Scope4x}</span></div>
+            <div class="stat-row"><span>Fire Button Size</span><span class="val">${data.sensi.FireBtn}</span></div>
+        `;
+
+        let stepsHtml = '';
+        data.steps.forEach(s => {
+            stepsHtml += `<div class="sys-step">${s}</div>`;
+        });
+        document.getElementById('sysSteps').innerHTML = stepsHtml;
+        document.getElementById('resultBox').style.display = 'block';
+    }
+
+    function copySettings() {
+        const key = document.getElementById('deviceModel').value;
+        const data = deviceDatabase[currentPlatform][key];
+        const text = `🔥 RAYAN X OPTIMIZER (${data.name}) 🔥\n` +
+                     `General: ${data.sensi.General} | Red Dot: ${data.sensi.RedDot} | 2x: ${data.sensi.Scope2x} | 4x: ${data.sensi.Scope4x} | Fire Btn: ${data.sensi.FireBtn}\n` +
+                     `100% Real Optimization • Drag Straight Up for Headshots!`;
+        navigator.clipboard.writeText(text);
+        alert("Settings ටික Copy වුණා! යාලුවන්ට Send කරන්න.");
+    }
+
+    // Initialize default list
+    selectPlatform('android');
+</script>
+
+</body>
+</html>
